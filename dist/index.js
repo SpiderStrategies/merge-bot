@@ -36880,7 +36880,7 @@ class AutoMerger {
 			conflictIssueNumber,
 			conflictBranchName
 		})
-		await this.shell.exec(`gh issue edit ${conflictIssueNumber} --body-file ${bodyFile} --add-assignee "${this.prAuthor}"`)
+		await this.shell.exec(`gh issue edit ${conflictIssueNumber} --body-file ${bodyFile} --add-assignee "${this.prAuthor}" --type Task`)
 
 		this.issueUrl = html_url
 		this.core.info(`Created issue: ${html_url}`)
