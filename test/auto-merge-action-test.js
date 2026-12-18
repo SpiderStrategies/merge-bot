@@ -1188,6 +1188,7 @@ tap.test('createIssue', async t => {
 		const editCommand = shellCommands.find(cmd => cmd.includes('gh issue edit'))
 		t.ok(editCommand, 'should edit issue to add body and assignee')
 		t.ok(editCommand.includes('--add-assignee "johndoe"'), 'should assign to PR author')
+		t.ok(editCommand.includes('--type Task'), 'should set the Task issue type')
 		t.equal(action.issueUrl, 'https://github.com/sample/repo/issues/99999', 'should set issueUrl')
 	})
 
